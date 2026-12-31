@@ -1,0 +1,389 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-serif-luxury: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans-luxury: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-obsidian: #050507;
+  --color-obsidian-soft: #0c0a0e;
+  --color-champagne: #f8e7b2;
+  --color-gold: #d4af37;
+  --color-gold-bright: #f2cf6c;
+  --color-gold-deep: #9c7218;
+  --color-ivory: #f5efe0;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-obsidian: #050507;
+    --bg-warm: #120d07;
+    --gold-100: #fff6d1;
+    --gold-200: #f3d780;
+    --gold-300: #e0b44b;
+    --gold-400: #b9861f;
+    --gold-500: #7f5910;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: var(--bg-obsidian);
+    color: #f5efe0;
+    font-family: var(--font-sans-luxury);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 90% 60% at 50% 0%, rgba(212, 175, 55, 0.12), transparent 62%),
+      radial-gradient(ellipse 75% 55% at 50% 100%, rgba(168, 120, 24, 0.1), transparent 64%),
+      radial-gradient(circle at 50% 50%, #120f0c 0%, #070609 55%, #030304 100%);
+    background-attachment: fixed;
+  }
+
+  #root {
+    min-height: 100dvh;
+    width: 100%;
+    overflow-x: clip;
+    position: relative;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #f3d780;
+    outline-offset: 3px;
+  }
+}
+
+/* Luxury metallic gold text gradient */
+.text-gold-gradient {
+  background-image: linear-gradient(
+    180deg,
+    #fff8d9 0%,
+    #f3d57a 28%,
+    #d4a63a 58%,
+    #a87719 88%,
+    #e9c461 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #a87719 0%,
+    #d8ad41 22%,
+    #fff8d8 40%,
+    #f6da84 50%,
+    #c8962a 66%,
+    #fff1be 82%,
+    #a87719 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 5.8s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -140% 50%;
+  }
+}
+
+/* Subtle luxury film-grain vignette */
+.luxury-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Luxury brushed-gold CTA button */
+.btn-gold-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #8f6514 0%,
+    #d4a638 24%,
+    #fbe69f 50%,
+    #cc9b2f 76%,
+    #8f6514 100%
+  );
+  background-size: 220% 220%;
+  color: #161005;
+  box-shadow:
+    0 12px 36px rgba(212, 175, 55, 0.34),
+    0 0 0 1px rgba(255, 244, 196, 0.55) inset,
+    0 -2px 10px rgba(96, 63, 7, 0.45) inset;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    background-position 0.6s ease;
+}
+
+.btn-gold-primary::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.72) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-gold-primary:hover {
+  background-position: 100% 50%;
+  box-shadow:
+    0 16px 48px rgba(242, 207, 108, 0.48),
+    0 0 28px rgba(255, 232, 148, 0.35),
+    0 0 0 1px rgba(255, 249, 224, 0.8) inset;
+}
+
+.btn-gold-primary:hover::before {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+.btn-gold-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 62%
+  );
+  transform: translateX(-130%);
+  animation: buttonSheen 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes buttonSheen {
+  0%,
+  55% {
+    transform: translateX(-130%);
+  }
+  85%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* Secondary obsidian-gold hairline button */
+.btn-gold-outline {
+  background: linear-gradient(180deg, rgba(28, 22, 12, 0.78), rgba(11, 9, 10, 0.88));
+  border: 1px solid rgba(232, 194, 96, 0.38);
+  color: #f6e7bb;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 240, 185, 0.08) inset;
+  transition: transform 0.22s ease, border-color 0.25s ease,
+    background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.btn-gold-outline:hover {
+  border-color: rgba(250, 222, 140, 0.78);
+  background: linear-gradient(180deg, rgba(54, 41, 18, 0.85), rgba(18, 14, 9, 0.92));
+  color: #fff8df;
+  box-shadow:
+    0 10px 30px rgba(212, 175, 55, 0.2),
+    0 0 16px rgba(242, 207, 108, 0.16);
+}
+
+/* Luxury smoked-obsidian beveled glass invitation card */
+.greeting-card {
+  background:
+    linear-gradient(132deg, rgba(255, 245, 210, 0.065) 0%, transparent 28%, transparent 72%, rgba(212, 175, 55, 0.03) 100%),
+    radial-gradient(ellipse 95% 48% at 50% 0%, rgba(240, 198, 92, 0.16), transparent 64%),
+    linear-gradient(180deg, rgba(16, 13, 12, 0.78) 0%, rgba(7, 6, 9, 0.86) 100%);
+  border: 1px solid rgba(235, 196, 96, 0.36);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  box-shadow:
+    0 34px 96px rgba(0, 0, 0, 0.82),
+    0 12px 32px rgba(0, 0, 0, 0.55),
+    0 0 70px rgba(212, 175, 55, 0.11),
+    0 1px 0 rgba(255, 246, 206, 0.28) inset,
+    0 0 0 1px rgba(255, 244, 196, 0.06) inset;
+}
+
+/* 3D Gift Box Utilities — Studio Photography Realism */
+.gift-stage {
+  perspective: 1200px;
+  perspective-origin: 50% 32%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Brushed obsidian velvet lacquer with micro-grain + edge bevel + key light */
+.gift-face-surface {
+  background-color: #110d09;
+  background-image:
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 238, 185, 0.014) 0px,
+      rgba(255, 238, 185, 0.014) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(circle at 24% 18%, rgba(255, 235, 175, 0.16), transparent 48%),
+    linear-gradient(155deg, #272017 0%, #15100c 36%, #0c0907 72%, #1a140e 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 242, 196, 0.26) inset,
+    1px 0 0 rgba(248, 214, 120, 0.14) inset,
+    -1px 0 0 rgba(0, 0, 0, 0.65) inset,
+    0 -14px 28px rgba(0, 0, 0, 0.58) inset;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Brushed champagne metallic gold lid with anisotropic sheen */
+.gift-face-gold {
+  background-color: #b8871c;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      rgba(0, 0, 0, 0.025) 1px,
+      rgba(0, 0, 0, 0.025) 3px
+    ),
+    linear-gradient(
+      138deg,
+      #fff0b5 0%,
+      #e5b94c 22%,
+      #9d6d12 52%,
+      #d6a332 76%,
+      #f8df89 100%
+    );
+  box-shadow:
+    0 1.5px 0 rgba(255, 252, 230, 0.72) inset,
+    0 -2px 6px rgba(62, 38, 4, 0.55) inset,
+    1px 0 0 rgba(255, 245, 200, 0.35) inset,
+    -1px 0 0 rgba(78, 48, 6, 0.45) inset;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Woven satin silk ribbon with gold-thread stitched edge piping & drop shadow */
+.gift-ribbon-satin {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(68, 42, 4, 0.92) 0%,
+      #b5821b 10%,
+      #f3d57a 28%,
+      #fff8db 46%,
+      #f8dc84 56%,
+      #c68f22 76%,
+      #6d4408 100%
+    );
+  border-left: 1px solid rgba(255, 246, 206, 0.42);
+  border-right: 1px solid rgba(255, 240, 180, 0.25);
+  box-shadow:
+    -3px 0 8px rgba(0, 0, 0, 0.55),
+    3px 0 8px rgba(0, 0, 0, 0.55),
+    0 0 14px rgba(255, 224, 128, 0.22);
+}
+
+.gift-ribbon-satin-h {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(68, 42, 4, 0.92) 0%,
+      #b5821b 10%,
+      #f3d57a 28%,
+      #fff8db 46%,
+      #f8dc84 56%,
+      #c68f22 76%,
+      #6d4408 100%
+    );
+  border-top: 1px solid rgba(255, 246, 206, 0.42);
+  border-bottom: 1px solid rgba(255, 240, 180, 0.25);
+  box-shadow:
+    0 -3px 8px rgba(0, 0, 0, 0.45),
+    0 3px 8px rgba(0, 0, 0, 0.52),
+    0 0 14px rgba(255, 224, 128, 0.22);
+}
+
+/* Studio dark marble pedestal reflection under the gift */
+.gift-pedestal-floor {
+  background:
+    radial-gradient(ellipse 68% 45% at 50% 42%, rgba(255, 226, 138, 0.24) 0%, rgba(168, 122, 28, 0.08) 44%, transparent 74%),
+    radial-gradient(ellipse 52% 28% at 50% 50%, rgba(0, 0, 0, 0.85) 0%, transparent 76%);
+}
+
+/* Volumetric rotating god-rays */
+@keyframes raySpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.gift-god-rays {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 242, 185, 0.24) 0deg 8deg,
+    rgba(255, 242, 185, 0) 8deg 26deg
+  );
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 72%);
+  animation: raySpin 22s linear infinite;
+}
+
+/* Reduced motion safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .text-gold-shimmer {
+    animation: none;
+    background-position: 45% 50%;
+  }
+
+  .btn-gold-primary::after {
+    animation: none;
+    display: none;
+  }
+
+  .btn-gold-primary::before {
+    transition: none;
+  }
+}
+
+/* Smooth safe-area bottom spacing on notched phones */
+.safe-pad-bottom {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.safe-pad-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
